@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procê | Manual da marca</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="paletas-ocasioes.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-texto);
+    font-size: var(--texto-md);
+    line-height: var(--entrelinha-texto);
+    -webkit-font-smoothing: antialiased;
+    transition: background var(--dur-base) var(--curva-padrao), color var(--dur-base) var(--curva-padrao);
+  }
+  h1, h2, h3, h4 { font-family: var(--fonte-display); line-height: var(--entrelinha-titulo); letter-spacing: var(--tracking-titulo); margin: 0; }
+  h2 { font-size: var(--texto-3xl); font-weight: var(--peso-black); letter-spacing: var(--tracking-display); }
+  h3 { font-size: var(--texto-xl); font-weight: var(--peso-semi); }
+  p { margin: 0; }
+  code, .mono { font-family: var(--fonte-mono); font-size: 0.9em; }
+  a { color: var(--cor-primaria); }
+
+  .wrap { max-width: var(--largura-conteudo); margin: 0 auto; padding: 0 var(--esp-lateral); }
+  section { padding: var(--esp-secao) 0; border-top: 1px solid var(--cor-borda); }
+  .eyebrow {
+    font-family: var(--fonte-mono); font-size: var(--texto-xs); letter-spacing: var(--tracking-rotulo);
+    text-transform: uppercase; color: var(--cor-secundaria-texto); display: flex; gap: var(--esp-2); align-items: center; margin-bottom: var(--esp-3);
+  }
+  .eyebrow::before { content: ""; width: 14px; height: 14px; background: var(--cor-secundaria); clip-path: polygon(0 100%, 50% 30%, 100% 100%, 78% 100%, 50% 62%, 22% 100%); }
+  .lead { font-size: var(--texto-lg); color: var(--cor-texto-2); max-width: var(--largura-texto); margin-top: var(--esp-4); }
+  .grid { display: grid; gap: var(--esp-5); }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .g2x2 { grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .g2x2 { grid-template-columns: 1fr 1fr; } }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .mt { margin-top: var(--esp-6); }
+  .mt-s { margin-top: var(--esp-3); }
+  .nota { font-size: var(--texto-sm); color: var(--cor-texto-2); }
+
+  /* Logo inline: cores herdadas por variáveis */
+  .logo { display: block; width: 100%; height: auto; overflow: visible; --l-texto: var(--cor-logo-texto); --l-sinal: var(--cor-logo-sinal); }
+
+  /* Barra superior */
+  .topo { position: sticky; top: 0; z-index: var(--z-cabecalho); backdrop-filter: blur(14px); background: color-mix(in srgb, var(--cor-fundo) 80%, transparent); border-bottom: 1px solid var(--cor-borda); }
+  .topo .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: var(--esp-4); }
+  .topo .logo { width: 104px; }
+  .topo nav { display: flex; gap: var(--esp-4); font-size: var(--texto-sm); overflow-x: auto; }
+  .topo nav a { color: var(--cor-texto-2); text-decoration: none; white-space: nowrap; }
+  .topo nav a:hover { color: var(--cor-texto); }
+
+  /* Capa */
+  .capa { background: var(--gradiente-noite); color: #fff; padding: clamp(4rem, 3rem + 8vw, 10rem) 0; position: relative; overflow: hidden; border: 0; }
+  .capa::after { content: ""; position: absolute; width: 60vw; height: 60vw; right: -18vw; top: -22vw; background: radial-gradient(circle, rgba(255,62,127,.35), transparent 60%); pointer-events: none; }
+  .capa .logo { width: min(560px, 82vw); --l-texto: #fff; --l-sinal: var(--pc-rosa-500); }
+  .capa .s { animation: pulo 2.4s var(--curva-impulso) infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulo { 0%, 60%, 100% { transform: translateY(0); } 70% { transform: translateY(-10px); } 82% { transform: translateY(2px); } }
+  .capa h1 { font-size: var(--texto-4xl); font-weight: var(--peso-black); letter-spacing: var(--tracking-display); line-height: var(--entrelinha-justa); margin-top: var(--esp-7); max-width: 14ch; }
+  .capa h1 em { font-style: normal; background: var(--gradiente-sinal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .capa p { color: var(--pc-cinza-300); font-size: var(--texto-lg); margin-top: var(--esp-4); max-width: 46ch; }
+
+  /* Painéis */
+  .painel { border-radius: var(--raio-lg); padding: var(--esp-6); display: grid; place-items: center; min-height: 200px; border: 1px solid var(--cor-borda); position: relative; }
+  .painel .rotulo { position: absolute; left: var(--esp-4); bottom: var(--esp-3); font-family: var(--fonte-mono); font-size: var(--texto-xs); opacity: .8; }
+  .p-claro { background: var(--pc-papel); color: var(--pc-tinta-900); }
+  .p-escuro { background: var(--pc-noite); color: #fff; border-color: transparent; }
+  .p-violeta { background: var(--pc-violeta-500); color: #fff; border-color: transparent; }
+  .p-gradiente { background: var(--gradiente-pulso); color: #fff; border-color: transparent; }
+  .painel .logo { max-width: 280px; }
+
+  .simbolos { display: flex; align-items: flex-end; gap: var(--esp-5); flex-wrap: wrap; }
+  .simbolos figure { margin: 0; text-align: center; font-family: var(--fonte-mono); font-size: var(--texto-xs); color: var(--cor-texto-3); }
+  .simbolos img { display: block; margin: 0 auto var(--esp-2); }
+
+  /* Área de proteção */
+  .protecao svg { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; }
+
+  /* Usos incorretos */
+  .errado { background: var(--pc-papel); border-radius: var(--raio-md); border: 1px solid var(--cor-borda); overflow: hidden; }
+  .errado .area { height: 150px; display: grid; place-items: center; padding: var(--esp-5); position: relative; }
+  .errado .area .logo { width: 150px; }
+  .errado .area::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1.5px), rgba(209,26,60,.85) 50%, transparent calc(50% + 1.5px)); }
+  .errado p { padding: var(--esp-3) var(--esp-4); font-size: var(--texto-sm); color: var(--cor-texto); background: var(--cor-superficie); border-top: 1px solid var(--cor-borda); }
+  .errado p strong { color: var(--cor-erro); }
+
+  /* Cores */
+  .swatch { border-radius: var(--raio-md); overflow: hidden; border: 1px solid var(--cor-borda); background: var(--cor-superficie); }
+  .swatch .cor { height: 120px; padding: var(--esp-4); display: flex; flex-direction: column; justify-content: flex-end; font-family: var(--fonte-display); font-weight: var(--peso-semi); font-size: var(--texto-lg); }
+  .swatch .info { padding: var(--esp-3) var(--esp-4); font-size: var(--texto-sm); }
+  .swatch .info b { font-family: var(--fonte-mono); font-weight: 500; }
+  .contrastes { list-style: none; padding: 0; margin: var(--esp-2) 0 0; display: grid; gap: 4px; }
+  .contrastes li { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-2); font-size: var(--texto-xs); color: var(--cor-texto-2); }
+  .selo { font-family: var(--fonte-mono); font-size: 0.7rem; padding: 2px 6px; border-radius: var(--raio-xs); font-weight: 500; }
+  .selo.ok { background: color-mix(in srgb, var(--cor-sucesso) 16%, transparent); color: var(--cor-sucesso); }
+  .selo.grande { background: color-mix(in srgb, var(--cor-alerta) 16%, transparent); color: var(--cor-alerta); }
+  .selo.nao { background: color-mix(in srgb, var(--cor-erro) 16%, transparent); color: var(--cor-erro); }
+  .faixa { display: flex; border-radius: var(--raio-md); overflow: hidden; height: 56px; border: 1px solid var(--cor-borda); }
+  .faixa span { flex: 1; display: grid; place-items: center; font-family: var(--fonte-mono); font-size: 0.65rem; }
+  .gradientes .g { height: 120px; border-radius: var(--raio-md); display: flex; align-items: flex-end; padding: var(--esp-3); font-family: var(--fonte-mono); font-size: var(--texto-xs); color: #fff; }
+
+  /* Ocasiões */
+  .ocasiao { border-radius: var(--raio-lg); overflow: hidden; background: var(--cor-fundo); color: var(--cor-texto); border: 1px solid var(--cor-borda); }
+  .ocasiao .capa-o { height: 120px; background: var(--gradiente-ocasiao); position: relative; }
+  .ocasiao .capa-o::after { content: ""; position: absolute; right: 20px; bottom: 22px; width: 64px; height: 36px; background: rgba(255,255,255,.45); clip-path: polygon(0 78%, 50% 0, 100% 78%, 84% 100%, 50% 44%, 16% 100%); }
+  .ocasiao .eyebrow { color: var(--cor-primaria); }
+  .ocasiao .eyebrow::before { background: var(--cor-secundaria); }
+  .ocasiao .corpo { padding: var(--esp-4) var(--esp-5) var(--esp-5); display: grid; gap: var(--esp-3); }
+  .ocasiao h3 { color: var(--cor-primaria); font-size: var(--texto-lg); }
+  .ocasiao .linha { display: flex; gap: 6px; }
+  .ocasiao .linha i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0,0,0,.08); }
+
+  /* Tipografia */
+  .especime { background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio-lg); padding: var(--esp-6); }
+  .especime .aa { font-size: clamp(4rem, 3rem + 5vw, 8rem); line-height: 1; letter-spacing: var(--tracking-display); }
+  .escala { display: grid; gap: var(--esp-3); }
+  .escala div { display: grid; grid-template-columns: 7rem 1fr; align-items: baseline; gap: var(--esp-4); border-bottom: 1px dashed var(--cor-borda); padding-bottom: var(--esp-3); }
+  .escala code { color: var(--cor-texto-3); font-size: var(--texto-xs); }
+  .escala span { font-family: var(--fonte-display); font-weight: var(--peso-negrito); line-height: 1.1; letter-spacing: var(--tracking-titulo); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Componentes */
+  .demo { border-radius: var(--raio-lg); padding: var(--esp-6); background: var(--cor-fundo); color: var(--cor-texto); border: 1px solid var(--cor-borda); display: grid; gap: var(--esp-5); align-content: start; }
+  .linha-comp { display: flex; flex-wrap: wrap; gap: var(--esp-3); align-items: center; }
+  .btn {
+    font: var(--peso-semi) var(--texto-md)/1 var(--fonte-display); letter-spacing: -0.01em;
+    min-height: var(--alvo-toque); padding: 0 var(--esp-5); border-radius: var(--raio-pilula); border: 2px solid transparent;
+    display: inline-flex; align-items: center; gap: var(--esp-2); cursor: pointer; text-decoration: none;
+    transition: transform var(--dur-rapida) var(--curva-impulso), background var(--dur-rapida) var(--curva-padrao), box-shadow var(--dur-rapida);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .btn:focus-visible { outline: none; box-shadow: var(--sombra-foco); }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-primario { background: var(--cor-primaria); color: var(--cor-sobre-primaria); box-shadow: var(--sombra-brilho); }
+  .btn-primario:hover { background: var(--cor-primaria-hover); }
+  .btn-secundario { background: transparent; color: var(--cor-texto); border-color: var(--cor-borda-forte); }
+  .btn-secundario:hover { border-color: var(--cor-texto); }
+  .btn-acento { background: var(--pc-lima-400); color: var(--pc-tinta-900); }
+  .btn-fantasma { background: transparent; color: var(--cor-primaria); padding: 0 var(--esp-3); }
+
+  .campo { display: grid; gap: var(--esp-2); }
+  .campo label { font-size: var(--texto-sm); font-weight: var(--peso-semi); }
+  .campo input, .campo textarea {
+    font: inherit; color: var(--cor-texto); background: var(--cor-superficie);
+    border: 2px solid var(--cor-borda); border-radius: var(--raio-md); min-height: var(--alvo-toque); padding: var(--esp-3) var(--esp-4);
+    transition: border-color var(--dur-rapida), box-shadow var(--dur-rapida);
+  }
+  .campo input::placeholder { color: var(--cor-texto-3); }
+  .campo input:focus { outline: none; border-color: var(--cor-primaria); box-shadow: 0 0 0 4px var(--cor-primaria-suave); }
+  .campo .ajuda { font-size: var(--texto-xs); color: var(--cor-texto-2); }
+  .campo.erro input { border-color: var(--cor-erro); }
+  .campo.erro .ajuda { color: var(--cor-erro); }
+
+  .tag { display: inline-flex; align-items: center; gap: 6px; font: var(--peso-semi) var(--texto-xs)/1 var(--fonte-texto); padding: 8px 12px; border-radius: var(--raio-pilula); background: var(--cor-primaria-suave); color: var(--cor-primaria); }
+  .tag.ativa { background: var(--cor-primaria); color: var(--cor-sobre-primaria); }
+  .tag.contorno { background: transparent; border: 1.5px solid var(--cor-borda-forte); color: var(--cor-texto-2); }
+  .tag.ok { background: color-mix(in srgb, var(--cor-sucesso) 14%, transparent); color: var(--cor-sucesso); }
+
+  .card { background: var(--cor-superficie); border-radius: var(--raio-lg); box-shadow: var(--sombra-3); overflow: hidden; border: 1px solid var(--cor-borda); max-width: 360px; }
+  .card .midia { aspect-ratio: 16 / 10; background: var(--gradiente-ocasiao); position: relative; display: flex; align-items: flex-end; padding: var(--esp-4); }
+  .card .midia .tag { background: rgba(255,255,255,.92); color: #120B2E; }
+  .card .corpo { padding: var(--esp-5); display: grid; gap: var(--esp-3); }
+  .card h4 { font-size: var(--texto-xl); font-weight: var(--peso-negrito); }
+  .card .meta { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3); border-top: 1px solid var(--cor-borda); padding-top: var(--esp-3); }
+  .card .link { font-family: var(--fonte-mono); font-size: var(--texto-xs); color: var(--cor-texto-2); }
+  .qr { width: 56px; height: 56px; border-radius: var(--raio-xs); background: #fff; padding: 4px; flex: none; }
+
+  .tema-btn { font: var(--peso-semi) var(--texto-sm)/1 var(--fonte-texto); color: var(--cor-texto); background: var(--cor-superficie-2); border: 1px solid var(--cor-borda); border-radius: var(--raio-pilula); padding: 10px 14px; cursor: pointer; white-space: nowrap; }
+
+  .regras { display: grid; gap: var(--esp-3); padding: 0; list-style: none; margin: 0; }
+  .regras li { padding-left: 28px; position: relative; color: var(--cor-texto-2); }
+  .regras li::before { content: ""; position: absolute; left: 0; top: .45em; width: 14px; height: 9px; border-left: 3px solid var(--cor-secundaria); border-top: 3px solid var(--cor-secundaria); transform: rotate(45deg); border-radius: 2px; }
+  .rodape { padding: var(--esp-7) 0; color: var(--cor-texto-3); font-size: var(--texto-sm); border-top: 1px solid var(--cor-borda); }
+</style>
+</head>
+<body>
+
+<!-- Sprite do logotipo: letras desenhadas como traços geométricos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="pc-palavra" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+      <g class="t" style="stroke:var(--l-texto,#120B2E)">
+        <path d="M7 47V128"/>
+        <circle cx="30" cy="70" r="23"/>
+        <path d="M79 100V70a23 23 0 0 1 23-23h4"/>
+        <circle cx="151" cy="70" r="23"/>
+        <path d="M240.6 55.2a23 23 0 1 0 0 29.6"/>
+        <path d="M267 70h46a23 23 0 1 0-5.4 14.8"/>
+      </g>
+      <path class="s" style="stroke:var(--l-sinal,#FF3E7F)" d="M274 25L290 9L306 25"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="topo">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 320 136" role="img" aria-label="Procê"><use href="#pc-palavra"/></svg>
+    <nav aria-label="Seções">
+      <a href="#logo">Logo</a><a href="#protecao">Proteção</a><a href="#incorretos">Usos</a><a href="#cores">Cores</a><a href="#ocasioes">Ocasiões</a><a href="#tipografia">Tipografia</a><a href="#componentes">Componentes</a>
+    </nav>
+    <button class="tema-btn" id="tema" type="button">Modo escuro</button>
+  </div>
+</header>
+
+<section class="capa">
+  <div class="wrap" style="position:relative;z-index:1">
+    <svg class="logo" viewBox="0 0 320 136" role="img" aria-label="Procê"><use href="#pc-palavra"/></svg>
+    <h1>Feito <em>procê</em>. Entregue num link.</h1>
+    <p>Manual da marca Procê: presentes digitais com textos, fotos e música, numa página exclusiva com link e QR code. Tecnológica e ousada, sem perder o afeto.</p>
+  </div>
+</section>
+
+<main>
+<section id="conceito">
+  <div class="wrap grid g2">
+    <div>
+      <div class="eyebrow">Conceito</div>
+      <h2>O sinal que sobe.</h2>
+      <p class="lead">"Procê" é o jeito brasileiro de dizer "pra você". O circunflexo do ê é o nosso sinal: uma seta que aponta para cima, como quem envia, entrega e eleva. É o laço do presente visto de frente, é o "olha isso aqui" de quem fez algo especial.</p>
+    </div>
+    <ul class="regras" style="align-self:end">
+      <li><strong style="color:var(--cor-texto)">Tecnológica:</strong> letras construídas só com círculos e retas de traço único, como um sistema.</li>
+      <li><strong style="color:var(--cor-texto)">Ousada:</strong> violeta elétrico, rosa sinal e lima neon. Contraste alto, nada morno.</li>
+      <li><strong style="color:var(--cor-texto)">Afetiva:</strong> pontas arredondadas, caixa-baixa, conversa de perto.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="logo">
+  <div class="wrap">
+    <div class="eyebrow">01 · Logotipo</div>
+    <h2>Versões</h2>
+    <p class="lead">Use a versão principal sempre que possível. Arquivos: <code>logo.svg</code>, <code>logo-negativo.svg</code>, <code>simbolo.svg</code>, <code>favicon.svg</code>.</p>
+    <div class="grid g2x2 mt">
+      <div class="painel p-claro"><img src="logo.svg" alt="Procê, versão principal" style="width:min(280px,100%)"><span class="rotulo">Principal · fundo claro</span></div>
+      <div class="painel p-escuro"><img src="logo-negativo.svg" alt="Procê, versão negativa" style="width:min(280px,100%)"><span class="rotulo">Negativa · fundo escuro</span></div>
+      <div class="painel p-violeta"><svg class="logo" viewBox="0 0 320 136" style="--l-texto:#fff;--l-sinal:var(--pc-lima-400)" role="img" aria-label="Procê sobre violeta"><use href="#pc-palavra"/></svg><span class="rotulo">Sobre violeta · sinal lima</span></div>
+      <div class="painel p-claro"><svg class="logo" viewBox="0 0 320 136" style="--l-texto:var(--pc-tinta-900);--l-sinal:var(--pc-tinta-900)" role="img" aria-label="Procê monocromático"><use href="#pc-palavra"/></svg><span class="rotulo">Monocromática · 1 cor</span></div>
+    </div>
+    <h3 class="mt">Símbolo e favicon</h3>
+    <div class="simbolos mt-s">
+      <figure><img src="simbolo.svg" width="160" height="160" alt="Símbolo Procê">simbolo.svg · 160</figure>
+      <figure><img src="simbolo.svg" width="96" height="96" alt="">96</figure>
+      <figure><img src="simbolo.svg" width="48" height="48" alt="">48</figure>
+      <figure><img src="favicon.svg" width="32" height="32" alt="">favicon · 32</figure>
+      <figure><img src="favicon.svg" width="16" height="16" alt="">16</figure>
+    </div>
+  </div>
+</section>
+
+<section id="protecao" class="protecao">
+  <div class="wrap">
+    <div class="eyebrow">02 · Área de proteção</div>
+    <h2>Espaço para respirar</h2>
+    <p class="lead">A unidade <strong>x</strong> é o diâmetro externo do "o". Mantenha no mínimo <strong>½ x</strong> livre em todos os lados. Tamanho mínimo: logotipo com 72 px de largura (digital) ou 18 mm (impresso); abaixo disso, use o símbolo.</p>
+    <div class="painel p-claro mt" style="padding:var(--esp-5)">
+      <svg viewBox="-60 -56 440 236" role="img" aria-label="Diagrama da área de proteção">
+        <rect x="-30" y="-30" width="380" height="196" fill="rgba(91,33,255,.06)" stroke="#5B21FF" stroke-dasharray="6 6" stroke-width="1.5"/>
+        <rect x="0" y="0" width="320" height="136" fill="none" stroke="#B9B3D1" stroke-width="1"/>
+        <use href="#pc-palavra" style="--l-texto:#120B2E" class="logo-diag"/>
+        <!-- unidade x -->
+        <g stroke="#FF3E7F" stroke-width="1.5" fill="none">
+          <path d="M121 112v8M181 112v8M121 116h60"/>
+          <path d="M-30 -22h30M-30 -26v8M0 -26v8"/>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="11" fill="#D4115A" text-anchor="middle">
+          <text x="151" y="132">x</text>
+          <text x="-15" y="-30">½x</text>
+        </g>
+        <rect x="-30" y="0" width="30" height="136" fill="rgba(255,62,127,.10)"/>
+        <rect x="320" y="0" width="30" height="136" fill="rgba(255,62,127,.10)"/>
+        <rect x="0" y="-30" width="320" height="30" fill="rgba(255,62,127,.10)"/>
+        <rect x="0" y="136" width="320" height="30" fill="rgba(255,62,127,.10)"/>
+      </svg>
+      <span class="rotulo">x = diâmetro do "o" · margem mínima ½x</span>
+    </div>
+  </div>
+</section>
+
+<section id="incorretos">
+  <div class="wrap">
+    <div class="eyebrow">03 · Usos incorretos</div>
+    <h2>Não faça</h2>
+    <div class="grid g4 mt">
+      <figure class="errado" style="margin:0"><div class="area"><svg class="logo" viewBox="0 0 320 136" style="transform:scaleX(1.4) scaleY(.85);width:110px"><use href="#pc-palavra"/></svg></div><p><strong>Não</strong> distorça nem estique.</p></figure>
+      <figure class="errado" style="margin:0"><div class="area"><svg class="logo" viewBox="0 0 320 136" style="transform:rotate(-14deg)"><use href="#pc-palavra"/></svg></div><p><strong>Não</strong> gire nem incline.</p></figure>
+      <figure class="errado" style="margin:0"><div class="area"><svg class="logo" viewBox="0 0 320 136" style="--l-texto:#0F766E;--l-sinal:#FFB547"><use href="#pc-palavra"/></svg></div><p><strong>Não</strong> troque as cores fora da paleta.</p></figure>
+      <figure class="errado" style="margin:0"><div class="area" style="background:var(--gradiente-pulso)"><svg class="logo" viewBox="0 0 320 136" style="--l-texto:#5B21FF;--l-sinal:#FF3E7F"><use href="#pc-palavra"/></svg></div><p><strong>Não</strong> aplique sobre fundo sem contraste.</p></figure>
+      <figure class="errado" style="margin:0"><div class="area"><svg class="logo" viewBox="0 0 320 136" style="filter:drop-shadow(6px 6px 0 #FF3E7F) drop-shadow(0 0 8px #5B21FF)"><use href="#pc-palavra"/></svg></div><p><strong>Não</strong> adicione sombras, contornos ou brilhos.</p></figure>
+      <figure class="errado" style="margin:0"><div class="area"><span style="font:italic 700 52px/1 Georgia, serif;color:#120B2E">Procê</span></div><p><strong>Não</strong> reescreva o nome com outra fonte.</p></figure>
+      <figure class="errado" style="margin:0"><div class="area"><svg class="logo" viewBox="0 0 320 136" style="--l-sinal:transparent"><use href="#pc-palavra"/></svg></div><p><strong>Não</strong> remova nem separe o circunflexo.</p></figure>
+      <figure class="errado" style="margin:0"><div class="area" style="background:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22><circle cx=%226%22 cy=%226%22 r=%223%22 fill=%22%23CDBAFF%22/><circle cx=%2218%22 cy=%2218%22 r=%224%22 fill=%22%23FF8FB3%22/></svg>')"><svg class="logo" viewBox="0 0 320 136"><use href="#pc-palavra"/></svg></div><p><strong>Não</strong> use sobre fundos poluídos.</p></figure>
+    </div>
+  </div>
+</section>
+
+<section id="cores">
+  <div class="wrap">
+    <div class="eyebrow">04 · Cores</div>
+    <h2>Paleta</h2>
+    <p class="lead">Razões de contraste calculadas pela fórmula WCAG 2.x, ao vivo nesta página. <span class="selo ok">AA</span> texto normal (≥ 4.5:1), <span class="selo grande">AA grande</span> só texto ≥ 24 px ou negrito ≥ 18.66 px e ícones (≥ 3:1), <span class="selo nao">evitar</span> abaixo de 3:1.</p>
+    <div class="grid g4 mt" id="paleta"></div>
+
+    <h3 class="mt">Escalas</h3>
+    <div class="faixa mt-s" id="escala-violeta"></div>
+    <div class="faixa mt-s" id="escala-neutra"></div>
+
+    <h3 class="mt">Gradientes</h3>
+    <div class="grid g4 mt-s gradientes">
+      <div class="g" style="background:var(--gradiente-pulso)">--gradiente-pulso</div>
+      <div class="g" style="background:var(--gradiente-noite)">--gradiente-noite</div>
+      <div class="g" style="background:var(--gradiente-sinal);color:#120B2E">--gradiente-sinal</div>
+      <div class="g" style="background:var(--pc-noite);background-image:var(--gradiente-brilho);">--gradiente-brilho</div>
+    </div>
+    <p class="nota mt-s">Proporção sugerida: 60% neutros (papel ou noite), 25% violeta, 10% rosa, 5% lima. A lima é tempero: só sobre escuro ou violeta.</p>
+  </div>
+</section>
+
+<section id="ocasioes">
+  <div class="wrap">
+    <div class="eyebrow">05 · Ocasiões</div>
+    <h2>Uma marca, seis climas</h2>
+    <p class="lead">Cada homenagem ganha um tema próprio com <code>data-ocasiao</code>. O logotipo e a tipografia não mudam; mudam primária, secundária, acento, fundo e gradiente.</p>
+    <div class="grid g3 mt" id="lista-ocasioes"></div>
+  </div>
+</section>
+
+<section id="tipografia">
+  <div class="wrap">
+    <div class="eyebrow">06 · Tipografia</div>
+    <h2>Sora, Inter e JetBrains Mono</h2>
+    <div class="grid g3 mt">
+      <div class="especime">
+        <div class="aa" style="font-family:var(--fonte-display);font-weight:800">Aa</div>
+        <h3 class="mt-s">Sora</h3>
+        <p class="nota">Títulos, botões e números de destaque. Pesos 600 a 800. Geométrica e circular como o logotipo.</p>
+      </div>
+      <div class="especime">
+        <div class="aa" style="font-family:var(--fonte-texto);font-weight:600">Aa</div>
+        <h3 class="mt-s" style="font-family:var(--fonte-texto)">Inter</h3>
+        <p class="nota">Textos, formulários e interface. Pesos 400 a 700. Feita para tela, ótima no celular.</p>
+      </div>
+      <div class="especime">
+        <div class="aa" style="font-family:var(--fonte-mono);font-weight:500;letter-spacing:-0.05em">Aa</div>
+        <h3 class="mt-s" style="font-family:var(--fonte-mono)">JetBrains Mono</h3>
+        <p class="nota">Links, códigos de presente, rótulos técnicos. Peso 500. O toque "tech".</p>
+      </div>
+    </div>
+    <h3 class="mt">Escala fluida</h3>
+    <div class="escala mt-s">
+      <div><code>--texto-5xl</code><span style="font-size:var(--texto-5xl)">Feliz aniversário</span></div>
+      <div><code>--texto-4xl</code><span style="font-size:var(--texto-4xl)">Pra você, mãe</span></div>
+      <div><code>--texto-3xl</code><span style="font-size:var(--texto-3xl)">Nosso primeiro ano</span></div>
+      <div><code>--texto-2xl</code><span style="font-size:var(--texto-2xl)">Escolha a trilha sonora</span></div>
+      <div><code>--texto-xl</code><span style="font-size:var(--texto-xl)">Adicione até 30 fotos</span></div>
+      <div><code>--texto-lg</code><span style="font-size:var(--texto-lg);font-family:var(--fonte-texto);font-weight:400">Texto de abertura da homenagem, leve e legível.</span></div>
+      <div><code>--texto-md</code><span style="font-size:var(--texto-md);font-family:var(--fonte-texto);font-weight:400">Corpo de texto padrão, 16 px no celular.</span></div>
+      <div><code>--texto-sm</code><span style="font-size:var(--texto-sm);font-family:var(--fonte-texto);font-weight:400">Legendas, ajuda de formulário, metadados.</span></div>
+      <div><code>--texto-xs</code><span style="font-size:var(--texto-xs);font-family:var(--fonte-mono);font-weight:500">proce.app/p/ana-e-leo</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="componentes">
+  <div class="wrap">
+    <div class="eyebrow">07 · Componentes</div>
+    <h2>Peças básicas</h2>
+    <p class="lead">Botões com 48 px de altura mínima (alvo de toque), cantos em pílula e um pequeno "pulo" ao passar o dedo ou o mouse.</p>
+    <div class="grid g2 mt">
+      <div class="demo" data-theme="light" id="demo-claro"></div>
+      <div class="demo" data-theme="dark" id="demo-escuro"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">Procê · Manual da marca v1.0 · dezembro de 2026. Tokens em <code>brand/tokens.css</code>, ocasiões em <code>brand/paletas-ocasioes.css</code>, regras em <code>docs/marca/identidade-visual.md</code>.</div>
+</footer>
+
+<template id="tpl-componentes">
+  <div class="linha-comp">
+    <a class="btn btn-primario" href="#componentes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+      Criar homenagem
+    </a>
+    <a class="btn btn-secundario" href="#componentes">Ver exemplo</a>
+    <a class="btn btn-fantasma" href="#componentes">Pular</a>
+  </div>
+  <div class="linha-comp">
+    <a class="btn btn-acento" href="#componentes">Enviar presente</a>
+    <span class="tag ativa">Namoro</span><span class="tag">Aniversário</span><span class="tag contorno">Amizade</span><span class="tag ok">Publicada</span>
+  </div>
+  <div class="campo">
+    <label for="ID-nome">Pra quem é o presente?</label>
+    <input id="ID-nome" placeholder="Ex.: Ana, minha mãe">
+    <span class="ajuda">Aparece no topo da página da homenagem.</span>
+  </div>
+  <div class="campo erro">
+    <label for="ID-link">Endereço da página</label>
+    <input id="ID-link" value="ana" aria-invalid="true">
+    <span class="ajuda">Esse endereço já existe. Tente "ana-e-leo".</span>
+  </div>
+  <article class="card">
+    <div class="midia" data-ocasiao="namoro"><span class="tag">Namoro · 2 anos</span></div>
+    <div class="corpo">
+      <h4>Ana &amp; Leo</h4>
+      <p class="nota">12 fotos, 1 música e uma carta que você vai querer ler com calma.</p>
+      <div class="meta">
+        <span class="link">proce.app/p/ana-e-leo</span>
+        <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-label="QR code ilustrativo"><path fill="#120B2E" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#120B2E" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 1h1v2H8zM10 0h2v1h-2zM9 4h2v2H9zM12 3h1v3h-1zM8 8h3v1H8zM13 8h2v2h-2zM16 9h4v1h-4zM0 9h2v1H0zM3 8h2v3H3zM9 10h1v3H9zM11 11h3v1h-3zM18 11h3v2h-3zM15 12h2v2h-2zM8 14h2v2H8zM11 14h1v4h-1zM13 15h3v1h-3zM17 15h1v3h-1zM19 17h2v1h-2zM8 18h2v3H8zM12 19h4v1h-4zM14 17h2v1h-2zM19 19h1v2h-1z"/><path fill="#FF3E7F" d="M9 16h1v1H9z"/></svg>
+      </div>
+    </div>
+  </article>
+</template>
+
+<script>
+  // Tema
+  const raiz = document.documentElement, botao = document.getElementById('tema');
+  const escuroSistema = matchMedia('(prefers-color-scheme: dark)').matches;
+  function aplicar(t){ raiz.dataset.theme = t; botao.textContent = t === 'dark' ? 'Modo claro' : 'Modo escuro'; }
+  aplicar(new URLSearchParams(location.search).get('tema') || (escuroSistema ? 'dark' : 'light'));
+  botao.addEventListener('click', () => aplicar(raiz.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+  // Contraste WCAG
+  const lum = h => { h = h.replace('#',''); return [0,2,4].map(i => parseInt(h.substr(i,2),16)/255).map(v => v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0); };
+  const razao = (a,b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+  const selo = r => r >= 4.5 ? '<span class="selo ok">AA</span>' : r >= 3 ? '<span class="selo grande">AA grande</span>' : '<span class="selo nao">evitar</span>';
+
+  const PAPEL = '#FBF9FF', NOITE = '#0B0720', BRANCO = '#FFFFFF', TINTA = '#120B2E';
+  const paleta = [
+    { nome: 'Violeta Pulso', papel: 'Primária', hex: '#5B21FF', texto: BRANCO, testes: [[BRANCO,'branco sobre'],[PAPEL,'sobre papel']] },
+    { nome: 'Rosa Sinal', papel: 'Secundária · circunflexo', hex: '#FF3E7F', texto: TINTA, testes: [[TINTA,'tinta sobre'],[NOITE,'sobre noite'],[PAPEL,'sobre papel']] },
+    { nome: 'Lima Elétrica', papel: 'Acento', hex: '#C8FF2E', texto: TINTA, testes: [[TINTA,'tinta sobre'],['#5B21FF','sobre violeta'],[PAPEL,'sobre papel']] },
+    { nome: 'Tinta', papel: 'Texto e logo', hex: '#120B2E', texto: BRANCO, testes: [[PAPEL,'sobre papel'],[BRANCO,'branco sobre']] },
+    { nome: 'Noite', papel: 'Fundo escuro', hex: '#0B0720', texto: BRANCO, testes: [[BRANCO,'branco sobre'],['#A98BFF','violeta 300 sobre']] },
+    { nome: 'Papel', papel: 'Fundo claro', hex: '#FBF9FF', texto: TINTA, testes: [['#5A5475','cinza 600 sobre'],['#6E6890','cinza 500 sobre']] },
+    { nome: 'Violeta 300', papel: 'Primária no escuro', hex: '#A98BFF', texto: TINTA, testes: [[NOITE,'sobre noite'],[TINTA,'tinta sobre']] },
+    { nome: 'Rosa 600', papel: 'Rosa para texto', hex: '#D4115A', texto: BRANCO, testes: [[PAPEL,'sobre papel'],[BRANCO,'branco sobre']] },
+    { nome: 'Sucesso', papel: 'Estado', hex: '#0B7A54', texto: BRANCO, testes: [[PAPEL,'sobre papel'],[BRANCO,'branco sobre']] },
+    { nome: 'Erro', papel: 'Estado', hex: '#D11A3C', texto: BRANCO, testes: [[PAPEL,'sobre papel'],[BRANCO,'branco sobre']] },
+    { nome: 'Alerta', papel: 'Estado', hex: '#B45309', texto: BRANCO, testes: [[PAPEL,'sobre papel'],[BRANCO,'branco sobre']] },
+    { nome: 'Cinza 300', papel: 'Texto 2 no escuro', hex: '#B9B3D1', texto: TINTA, testes: [[NOITE,'sobre noite'],['#1A1240','sobre superfície']] },
+  ];
+  document.getElementById('paleta').innerHTML = paleta.map(c => `
+    <div class="swatch">
+      <div class="cor" style="background:${c.hex};color:${c.texto}">${c.nome}</div>
+      <div class="info"><b>${c.hex}</b> · ${c.papel}
+        <ul class="contrastes">${c.testes.map(([o,rot]) => { const r = razao(c.hex,o); return `<li><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${o};border:1px solid #8885;vertical-align:-1px"></i> ${rot} · ${r.toFixed(2)}:1</span>${selo(r)}</li>`; }).join('')}</ul>
+      </div>
+    </div>`).join('');
+
+  const faixa = (id, cores) => document.getElementById(id).innerHTML = cores.map(h => `<span style="background:${h};color:${razao(h,'#FFFFFF') >= 4.5 ? '#fff' : '#120B2E'}">${h.slice(1)}</span>`).join('');
+  faixa('escala-violeta', ['#F3EEFF','#E6DCFF','#CDBAFF','#A98BFF','#7A4BFF','#5B21FF','#4A12E6','#3D0FC2','#2A0A87','#1A0657']);
+  faixa('escala-neutra', ['#FFFFFF','#FBF9FF','#F1EEF9','#E2DDF0','#B9B3D1','#8C86AD','#6E6890','#5A5475','#241A52','#1A1240','#120B2E','#0B0720']);
+
+  // Ocasiões (lê as variáveis de paletas-ocasioes.css)
+  const ocasioes = [
+    ['namoro','Namoro','Paixão','Ana, cada dia com você é o meu favorito.'],
+    ['aniversario','Aniversário','Festa','30 anos de você. Bora comemorar?'],
+    ['maes','Dia das Mães','Afeto','Mãe, obrigado por tudo, sempre.'],
+    ['amizade','Amizade','Parceria','Pra minha dupla de todas as horas.'],
+    ['formatura','Formatura','Conquista','Doutora Júlia. Você chegou lá.'],
+    ['memoria','Memória','Saudade','Vô Antônio, 1938 a 2026. Para sempre em nós.'],
+  ];
+  document.getElementById('lista-ocasioes').innerHTML = ocasioes.map(([id,nome,clima,frase]) => `
+    <article class="ocasiao" data-ocasiao="${id}">
+      <div class="capa-o"></div>
+      <div class="corpo">
+        <span class="eyebrow" style="margin:0">${clima} · <code>${id}</code></span>
+        <h3>${nome}</h3>
+        <p class="nota" style="color:var(--cor-texto)">${frase}</p>
+        <div class="linha"><i style="background:var(--cor-primaria)"></i><i style="background:var(--cor-secundaria)"></i><i style="background:var(--cor-acento)"></i><i style="background:var(--cor-fundo)"></i></div>
+        <div><a class="btn btn-primario" href="#ocasioes" style="font-size:var(--texto-sm)">Abrir presente</a></div>
+      </div>
+    </article>`).join('');
+
+  // Componentes, claro e escuro
+  const tpl = document.getElementById('tpl-componentes').innerHTML;
+  document.getElementById('demo-claro').innerHTML = tpl.replaceAll('ID-', 'c-');
+  document.getElementById('demo-escuro').innerHTML = tpl.replaceAll('ID-', 'e-');
+</script>
+</body>
+</html>

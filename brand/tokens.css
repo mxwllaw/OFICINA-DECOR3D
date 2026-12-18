@@ -1,0 +1,268 @@
+/* =====================================================================
+   Procê | Design tokens
+   Identidade: tecnológica, ousada e afetiva.
+   Uso: <link rel="stylesheet" href="brand/tokens.css">
+   Tema: claro por padrão; escuro via [data-theme="dark"] ou preferência
+   do sistema (prefers-color-scheme) quando não houver data-theme="light".
+   Ocasiões: ver brand/paletas-ocasioes.css ([data-ocasiao="..."]).
+
+   Fontes (Google Fonts, licença SIL Open Font License 1.1):
+   - Sora: títulos e destaques. Geométrica, construída sobre círculos,
+     conversa com o desenho do logotipo; tem personalidade tech sem frieza.
+   - Inter: textos e interface. Altura-x grande, ótima leitura em telas
+     pequenas e números tabulares para preços e datas.
+   - JetBrains Mono: links curtos, códigos de presente, dados técnicos.
+   ===================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Sora:wght@500;600;700;800&display=swap");
+
+:root,
+[data-theme="light"] {
+  /* ---------- Paleta bruta (não use direto em componentes) ---------- */
+  /* Violeta Pulso: primária */
+  --pc-violeta-50:  #F3EEFF;
+  --pc-violeta-100: #E6DCFF;
+  --pc-violeta-200: #CDBAFF;
+  --pc-violeta-300: #A98BFF;
+  --pc-violeta-400: #7A4BFF;
+  --pc-violeta-500: #5B21FF; /* cor-assinatura */
+  --pc-violeta-600: #4A12E6;
+  --pc-violeta-700: #3D0FC2;
+  --pc-violeta-800: #2A0A87;
+  --pc-violeta-900: #1A0657;
+
+  /* Rosa Sinal: secundária (cor do circunflexo) */
+  --pc-rosa-100: #FFE0EB;
+  --pc-rosa-300: #FF8FB3;
+  --pc-rosa-400: #FF6B9A;
+  --pc-rosa-500: #FF3E7F; /* cor do sinal ^ */
+  --pc-rosa-600: #D4115A; /* versão para texto sobre claro */
+  --pc-rosa-700: #A30D45;
+
+  /* Lima Elétrica: acento (somente sobre escuro ou violeta) */
+  --pc-lima-300: #DEFF85;
+  --pc-lima-400: #C8FF2E;
+  --pc-lima-600: #6E9400;
+
+  /* Neutros (tingidos de violeta) */
+  --pc-papel:     #FBF9FF;
+  --pc-branco:    #FFFFFF;
+  --pc-cinza-100: #F1EEF9;
+  --pc-cinza-200: #E2DDF0;
+  --pc-cinza-300: #B9B3D1;
+  --pc-cinza-400: #8C86AD;
+  --pc-cinza-500: #6E6890;
+  --pc-cinza-600: #5A5475;
+  --pc-tinta-700: #241A52;
+  --pc-tinta-800: #1A1240;
+  --pc-tinta-900: #120B2E; /* tinta do logotipo */
+  --pc-noite:     #0B0720; /* fundo escuro */
+
+  /* Estados */
+  --pc-sucesso-claro: #0B7A54;
+  --pc-sucesso-escuro: #4ADE9A;
+  --pc-erro-claro: #D11A3C;
+  --pc-erro-escuro: #FF6B7F;
+  --pc-alerta-claro: #B45309;
+  --pc-alerta-escuro: #FFB547;
+
+  /* ---------- Tokens semânticos: modo claro ---------- */
+  color-scheme: light;
+  --cor-fundo: var(--pc-papel);
+  --cor-superficie: var(--pc-branco);
+  --cor-superficie-2: var(--pc-cinza-100);
+  --cor-borda: var(--pc-cinza-200);
+  --cor-borda-forte: var(--pc-cinza-300);
+
+  --cor-texto: var(--pc-tinta-900);          /* 18.06:1 sobre papel  (AAA) */
+  --cor-texto-2: var(--pc-cinza-600);        /*  6.79:1 sobre papel  (AA)  */
+  --cor-texto-3: var(--pc-cinza-500);        /*  4.97:1 sobre papel  (AA)  */
+  --cor-texto-inverso: var(--pc-branco);
+
+  --cor-primaria: var(--pc-violeta-500);     /*  6.47:1 sobre papel; branco sobre ela 6.76:1 */
+  --cor-primaria-hover: var(--pc-violeta-700); /* branco sobre ela 10.27:1 */
+  --cor-primaria-suave: var(--pc-violeta-50);
+  --cor-sobre-primaria: var(--pc-branco);
+
+  --cor-secundaria: var(--pc-rosa-500);      /* decorativa / sinal; 3.22:1 sobre papel: só >= 24px ou ícones */
+  --cor-secundaria-texto: var(--pc-rosa-600); /* 4.99:1 sobre papel (AA) */
+  --cor-sobre-secundaria: var(--pc-tinta-900); /* tinta sobre rosa 5.61:1 */
+
+  --cor-acento: var(--pc-lima-400);          /* use sobre escuro/violeta */
+  --cor-sobre-acento: var(--pc-tinta-900);   /* 15.99:1 */
+
+  --cor-sucesso: var(--pc-sucesso-claro);    /* 5.12:1 sobre papel */
+  --cor-erro: var(--pc-erro-claro);          /* 5.12:1 sobre papel */
+  --cor-alerta: var(--pc-alerta-claro);      /* 4.81:1 sobre papel */
+  --cor-info: var(--pc-violeta-500);
+
+  --cor-foco: var(--pc-violeta-500);
+  --cor-logo-texto: var(--pc-tinta-900);
+  --cor-logo-sinal: var(--pc-rosa-500);
+
+  /* ---------- Gradientes ---------- */
+  --gradiente-pulso: linear-gradient(120deg, #5B21FF 0%, #A23BFF 55%, #FF3E7F 100%);
+  --gradiente-sinal: linear-gradient(90deg, #FF3E7F 0%, #C8FF2E 100%);
+  --gradiente-noite: radial-gradient(120% 90% at 80% 0%, #2A0A87 0%, #120B2E 45%, #0B0720 100%);
+  --gradiente-brilho: radial-gradient(60% 60% at 50% 40%, rgba(91, 33, 255, 0.18), transparent 70%);
+  --gradiente-ocasiao: var(--gradiente-pulso); /* sobrescrito em paletas-ocasioes.css */
+
+  /* ---------- Tipografia ---------- */
+  --fonte-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --peso-regular: 400;
+  --peso-medio: 500;
+  --peso-semi: 600;
+  --peso-negrito: 700;
+  --peso-black: 800;
+
+  /* Escala fluida: de 360px a 1280px de largura de tela (razão ~1.2 a ~1.333) */
+  --texto-xs:  clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
+  --texto-sm:  clamp(0.875rem, 0.85rem + 0.11vw, 0.9375rem);
+  --texto-md:  clamp(1rem, 0.97rem + 0.13vw, 1.0625rem);
+  --texto-lg:  clamp(1.125rem, 1.07rem + 0.24vw, 1.3125rem);
+  --texto-xl:  clamp(1.375rem, 1.26rem + 0.49vw, 1.75rem);
+  --texto-2xl: clamp(1.75rem, 1.53rem + 0.98vw, 2.375rem);
+  --texto-3xl: clamp(2.125rem, 1.75rem + 1.63vw, 3.25rem);
+  --texto-4xl: clamp(2.625rem, 1.98rem + 2.83vw, 4.5rem);
+  --texto-5xl: clamp(3.25rem, 2.24rem + 4.35vw, 6.25rem);
+
+  --entrelinha-justa: 1.05;
+  --entrelinha-titulo: 1.15;
+  --entrelinha-texto: 1.55;
+  --tracking-display: -0.03em;
+  --tracking-titulo: -0.015em;
+  --tracking-rotulo: 0.08em;
+
+  /* ---------- Espaçamentos (base 4px) ---------- */
+  --esp-0: 0;
+  --esp-1: 0.25rem;  /*  4px */
+  --esp-2: 0.5rem;   /*  8px */
+  --esp-3: 0.75rem;  /* 12px */
+  --esp-4: 1rem;     /* 16px */
+  --esp-5: 1.5rem;   /* 24px */
+  --esp-6: 2rem;     /* 32px */
+  --esp-7: 3rem;     /* 48px */
+  --esp-8: 4rem;     /* 64px */
+  --esp-9: 6rem;     /* 96px */
+  --esp-10: 8rem;    /* 128px */
+  --esp-secao: clamp(3rem, 2rem + 5vw, 7rem);
+  --esp-lateral: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --largura-conteudo: 72rem;
+  --largura-texto: 40rem;
+  --alvo-toque: 48px; /* mínimo para botões no celular */
+
+  /* ---------- Raios ---------- */
+  --raio-xs: 6px;
+  --raio-sm: 10px;
+  --raio-md: 16px;
+  --raio-lg: 24px;
+  --raio-xl: 32px;
+  --raio-pilula: 999px;
+  --raio-icone: 23.4%; /* proporção do símbolo (120/512) */
+
+  /* ---------- Sombras (tingidas de violeta) ---------- */
+  --sombra-1: 0 1px 2px rgba(18, 11, 46, 0.06), 0 1px 3px rgba(18, 11, 46, 0.08);
+  --sombra-2: 0 4px 12px -2px rgba(18, 11, 46, 0.10), 0 2px 4px rgba(18, 11, 46, 0.06);
+  --sombra-3: 0 16px 40px -12px rgba(42, 10, 135, 0.28), 0 4px 10px rgba(18, 11, 46, 0.06);
+  --sombra-brilho: 0 10px 30px -8px rgba(91, 33, 255, 0.55);
+  --sombra-foco: 0 0 0 3px var(--cor-fundo), 0 0 0 6px var(--cor-foco);
+
+  /* ---------- Movimento ---------- */
+  --dur-instante: 80ms;
+  --dur-rapida: 160ms;
+  --dur-base: 240ms;
+  --dur-lenta: 420ms;
+  --dur-revelacao: 900ms; /* abertura da homenagem */
+  --curva-padrao: cubic-bezier(0.2, 0, 0, 1);
+  --curva-entrada: cubic-bezier(0, 0, 0, 1);
+  --curva-saida: cubic-bezier(0.4, 0, 1, 1);
+  --curva-impulso: cubic-bezier(0.34, 1.56, 0.64, 1); /* o "pulo" do circunflexo */
+
+  /* ---------- Camadas ---------- */
+  --z-base: 0;
+  --z-elevado: 10;
+  --z-cabecalho: 100;
+  --z-sobreposicao: 1000;
+  --z-aviso: 1100;
+}
+
+/* ---------- Modo escuro ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --cor-fundo: var(--pc-noite);
+    --cor-superficie: var(--pc-tinta-800);
+    --cor-superficie-2: var(--pc-tinta-700);
+    --cor-borda: #2E2560;
+    --cor-borda-forte: #463B80;
+    --cor-texto: var(--pc-branco);             /* 19.71:1 sobre noite */
+    --cor-texto-2: var(--pc-cinza-300);        /*  8.66:1 sobre superfície */
+    --cor-texto-3: var(--pc-cinza-400);        /*  5.75:1 sobre noite */
+    --cor-texto-inverso: var(--pc-tinta-900);
+    --cor-primaria: var(--pc-violeta-300);     /*  7.34:1 sobre noite */
+    --cor-primaria-hover: var(--pc-violeta-200);
+    --cor-primaria-suave: rgba(169, 139, 255, 0.14);
+    --cor-sobre-primaria: var(--pc-tinta-900);
+    --cor-secundaria: var(--pc-rosa-500);      /*  5.86:1 sobre noite */
+    --cor-secundaria-texto: var(--pc-rosa-400); /*  7.34:1 sobre noite */
+    --cor-sobre-secundaria: var(--pc-tinta-900);
+    --cor-acento: var(--pc-lima-400);          /* 16.71:1 sobre noite */
+    --cor-sucesso: var(--pc-sucesso-escuro);   /* 11.46:1 */
+    --cor-erro: var(--pc-erro-escuro);         /*  7.19:1 */
+    --cor-alerta: var(--pc-alerta-escuro);     /* 11.22:1 */
+    --cor-info: var(--pc-violeta-300);
+    --cor-foco: var(--pc-lima-400);
+    --cor-logo-texto: var(--pc-branco);
+    --cor-logo-sinal: var(--pc-rosa-500);
+    --sombra-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --sombra-2: 0 6px 16px -4px rgba(0, 0, 0, 0.5);
+    --sombra-3: 0 20px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(169, 139, 255, 0.08);
+    --sombra-brilho: 0 10px 34px -6px rgba(122, 75, 255, 0.6);
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --cor-fundo: var(--pc-noite);
+  --cor-superficie: var(--pc-tinta-800);
+  --cor-superficie-2: var(--pc-tinta-700);
+  --cor-borda: #2E2560;
+  --cor-borda-forte: #463B80;
+  --cor-texto: var(--pc-branco);
+  --cor-texto-2: var(--pc-cinza-300);
+  --cor-texto-3: var(--pc-cinza-400);
+  --cor-texto-inverso: var(--pc-tinta-900);
+  --cor-primaria: var(--pc-violeta-300);
+  --cor-primaria-hover: var(--pc-violeta-200);
+  --cor-primaria-suave: rgba(169, 139, 255, 0.14);
+  --cor-sobre-primaria: var(--pc-tinta-900);
+  --cor-secundaria: var(--pc-rosa-500);
+  --cor-secundaria-texto: var(--pc-rosa-400);
+  --cor-sobre-secundaria: var(--pc-tinta-900);
+  --cor-acento: var(--pc-lima-400);
+  --cor-sucesso: var(--pc-sucesso-escuro);
+  --cor-erro: var(--pc-erro-escuro);
+  --cor-alerta: var(--pc-alerta-escuro);
+  --cor-info: var(--pc-violeta-300);
+  --cor-foco: var(--pc-lima-400);
+  --cor-logo-texto: var(--pc-branco);
+  --cor-logo-sinal: var(--pc-rosa-500);
+  --sombra-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sombra-2: 0 6px 16px -4px rgba(0, 0, 0, 0.5);
+  --sombra-3: 0 20px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(169, 139, 255, 0.08);
+  --sombra-brilho: 0 10px 34px -6px rgba(122, 75, 255, 0.6);
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instante: 0ms;
+    --dur-rapida: 0ms;
+    --dur-base: 0ms;
+    --dur-lenta: 0ms;
+    --dur-revelacao: 0ms;
+  }
+}

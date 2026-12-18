@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Procê</title>
+  <style>@media (prefers-color-scheme: dark){.bg{fill:#7A4BFF}}</style>
+  <rect class="bg" width="64" height="64" rx="16" fill="#5B21FF"/>
+  <g transform="translate(32 33) scale(0.56) translate(-290 -51)" fill="none" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M267 70h46a23 23 0 1 0-5.4 14.8" stroke="#FFFFFF"/>
+    <path d="M273 24L290 7L307 24" stroke="#C8FF2E"/>
+  </g>
+</svg>

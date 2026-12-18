@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 136" width="320" height="136" role="img" aria-labelledby="t">
+  <title id="t">Procê</title>
+  <g fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 47V128"/>
+    <circle cx="30" cy="70" r="23"/>
+    <path d="M79 100V70a23 23 0 0 1 23-23h4"/>
+    <circle cx="151" cy="70" r="23"/>
+    <path d="M240.6 55.2a23 23 0 1 0 0 29.6"/>
+    <path d="M267 70h46a23 23 0 1 0-5.4 14.8"/>
+  </g>
+  <path d="M274 25L290 9L306 25" fill="none" stroke="#FF3E7F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

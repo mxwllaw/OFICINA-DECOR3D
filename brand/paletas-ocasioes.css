@@ -1,0 +1,255 @@
+/* =====================================================================
+   Procê | Paletas por ocasião
+   Uso: <body data-ocasiao="namoro"> (ou em qualquer contêiner).
+   Combine com data-theme="dark" no mesmo elemento ou em um ancestral.
+   O logotipo NÃO muda de cor por ocasião: --cor-logo-* vem de tokens.css.
+   Cada ocasião troca apenas primária, secundária, acento, fundo e gradiente.
+   Contrastes WCAG calculados e anotados em cada bloco (texto normal >= 4.5:1).
+   ===================================================================== */
+
+/* ---------- Namoro · Paixão ----------
+   Rosa intenso e violeta: calor, desejo, cumplicidade. */
+[data-ocasiao="namoro"] {
+  --cor-fundo: #FFF7FA;
+  --cor-primaria: #C8104F;       /* 5.47:1 sobre o fundo */
+  --cor-primaria-hover: #9E0B3E; /* texto sobre hover 8.17:1 */
+  --cor-primaria-suave: #FFE3EC;
+  --cor-sobre-primaria: #FFFFFF; /* 5.76:1 sobre a primária */
+  --cor-foco: #C8104F;
+  --cor-secundaria: #FF3E7F;
+  --cor-acento: #5B21FF;
+  --gradiente-ocasiao: linear-gradient(130deg, #FF3E7F 0%, #C8104F 45%, #5B21FF 100%);
+}
+[data-theme="dark"][data-ocasiao="namoro"],
+[data-theme="dark"] [data-ocasiao="namoro"] {
+  --cor-fundo: #16061A;
+  --cor-primaria: #FF8FB3;       /* 9.15:1 sobre o fundo */
+  --cor-primaria-hover: #FFB8CF; /* texto sobre hover 11.69:1 */
+  --cor-primaria-suave: rgba(255,143,179,0.14);
+  --cor-sobre-primaria: #120B2E; /* 8.83:1 sobre a primária */
+  --cor-foco: #FF8FB3;
+  --cor-secundaria: #FF3E7F;
+  --cor-acento: #A98BFF;
+  --gradiente-ocasiao: linear-gradient(130deg, #FF3E7F 0%, #8E0E45 50%, #3D0FC2 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-ocasiao="namoro"],
+  :root:not([data-theme="light"])[data-ocasiao="namoro"] {
+    --cor-fundo: #16061A;
+    --cor-primaria: #FF8FB3;       /* 9.15:1 sobre o fundo */
+    --cor-primaria-hover: #FFB8CF; /* texto sobre hover 11.69:1 */
+    --cor-primaria-suave: rgba(255,143,179,0.14);
+    --cor-sobre-primaria: #120B2E; /* 8.83:1 sobre a primária */
+    --cor-foco: #FF8FB3;
+    --cor-secundaria: #FF3E7F;
+    --cor-acento: #A98BFF;
+    --gradiente-ocasiao: linear-gradient(130deg, #FF3E7F 0%, #8E0E45 50%, #3D0FC2 100%);
+  }
+}
+
+/* ---------- Aniversário · Festa ----------
+   Laranja vibrante, rosa e lima: confete, energia, celebração. */
+[data-ocasiao="aniversario"] {
+  --cor-fundo: #FFF9F3;
+  --cor-primaria: #C2410C;       /* 4.96:1 sobre o fundo */
+  --cor-primaria-hover: #9A3412; /* texto sobre hover 7.31:1 */
+  --cor-primaria-suave: #FFEBD9;
+  --cor-sobre-primaria: #FFFFFF; /* 5.18:1 sobre a primária */
+  --cor-foco: #C2410C;
+  --cor-secundaria: #FF3E7F;
+  --cor-acento: #C8FF2E;
+  --gradiente-ocasiao: linear-gradient(120deg, #FF7A1A 0%, #FF3E7F 55%, #A23BFF 100%);
+}
+[data-theme="dark"][data-ocasiao="aniversario"],
+[data-theme="dark"] [data-ocasiao="aniversario"] {
+  --cor-fundo: #140A06;
+  --cor-primaria: #FFA057;       /* 9.68:1 sobre o fundo */
+  --cor-primaria-hover: #FFC08F; /* texto sobre hover 11.85:1 */
+  --cor-primaria-suave: rgba(255,160,87,0.14);
+  --cor-sobre-primaria: #120B2E; /* 9.36:1 sobre a primária */
+  --cor-foco: #FFA057;
+  --cor-secundaria: #FF6B9A;
+  --cor-acento: #C8FF2E;
+  --gradiente-ocasiao: linear-gradient(120deg, #FF7A1A 0%, #FF3E7F 55%, #7A4BFF 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-ocasiao="aniversario"],
+  :root:not([data-theme="light"])[data-ocasiao="aniversario"] {
+    --cor-fundo: #140A06;
+    --cor-primaria: #FFA057;       /* 9.68:1 sobre o fundo */
+    --cor-primaria-hover: #FFC08F; /* texto sobre hover 11.85:1 */
+    --cor-primaria-suave: rgba(255,160,87,0.14);
+    --cor-sobre-primaria: #120B2E; /* 9.36:1 sobre a primária */
+    --cor-foco: #FFA057;
+    --cor-secundaria: #FF6B9A;
+    --cor-acento: #C8FF2E;
+    --gradiente-ocasiao: linear-gradient(120deg, #FF7A1A 0%, #FF3E7F 55%, #7A4BFF 100%);
+  }
+}
+
+/* ---------- Dia das Mães · Afeto ----------
+   Orquídea e pêssego: acolhimento, delicadeza, gratidão. */
+[data-ocasiao="maes"] {
+  --cor-fundo: #FFF8F6;
+  --cor-primaria: #9A2B8E;       /* 6.43:1 sobre o fundo */
+  --cor-primaria-hover: #76206C; /* texto sobre hover 9.57:1 */
+  --cor-primaria-suave: #F8E3F5;
+  --cor-sobre-primaria: #FFFFFF; /* 6.75:1 sobre a primária */
+  --cor-foco: #9A2B8E;
+  --cor-secundaria: #FF9C85;
+  --cor-acento: #FFC7B8;
+  --gradiente-ocasiao: linear-gradient(135deg, #FFC7B8 0%, #F0A6E6 50%, #A98BFF 100%);
+}
+[data-theme="dark"][data-ocasiao="maes"],
+[data-theme="dark"] [data-ocasiao="maes"] {
+  --cor-fundo: #140912;
+  --cor-primaria: #F0A6E6;       /* 10.49:1 sobre o fundo */
+  --cor-primaria-hover: #F7CDF1; /* texto sobre hover 13.44:1 */
+  --cor-primaria-suave: rgba(240,166,230,0.14);
+  --cor-sobre-primaria: #120B2E; /* 10.15:1 sobre a primária */
+  --cor-foco: #F0A6E6;
+  --cor-secundaria: #FF9C85;
+  --cor-acento: #FFC7B8;
+  --gradiente-ocasiao: linear-gradient(135deg, #B85A47 0%, #9A2B8E 50%, #4A12E6 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-ocasiao="maes"],
+  :root:not([data-theme="light"])[data-ocasiao="maes"] {
+    --cor-fundo: #140912;
+    --cor-primaria: #F0A6E6;       /* 10.49:1 sobre o fundo */
+    --cor-primaria-hover: #F7CDF1; /* texto sobre hover 13.44:1 */
+    --cor-primaria-suave: rgba(240,166,230,0.14);
+    --cor-sobre-primaria: #120B2E; /* 10.15:1 sobre a primária */
+    --cor-foco: #F0A6E6;
+    --cor-secundaria: #FF9C85;
+    --cor-acento: #FFC7B8;
+    --gradiente-ocasiao: linear-gradient(135deg, #B85A47 0%, #9A2B8E 50%, #4A12E6 100%);
+  }
+}
+
+/* ---------- Amizade · Parceria ----------
+   Turquesa e lima: leveza, bom humor, energia compartilhada. */
+[data-ocasiao="amizade"] {
+  --cor-fundo: #F4FCFB;
+  --cor-primaria: #0F766E;       /* 5.26:1 sobre o fundo */
+  --cor-primaria-hover: #0B5953; /* texto sobre hover 8.18:1 */
+  --cor-primaria-suave: #D9F5F1;
+  --cor-sobre-primaria: #FFFFFF; /* 5.47:1 sobre a primária */
+  --cor-foco: #0F766E;
+  --cor-secundaria: #22D3C5;
+  --cor-acento: #C8FF2E;
+  --gradiente-ocasiao: linear-gradient(120deg, #22D3C5 0%, #7A4BFF 60%, #C8FF2E 100%);
+}
+[data-theme="dark"][data-ocasiao="amizade"],
+[data-theme="dark"] [data-ocasiao="amizade"] {
+  --cor-fundo: #04110F;
+  --cor-primaria: #4FE3D6;       /* 12.17:1 sobre o fundo */
+  --cor-primaria-hover: #8BEFE6; /* texto sobre hover 14.00:1 */
+  --cor-primaria-suave: rgba(79,227,214,0.14);
+  --cor-sobre-primaria: #120B2E; /* 11.94:1 sobre a primária */
+  --cor-foco: #4FE3D6;
+  --cor-secundaria: #22D3C5;
+  --cor-acento: #C8FF2E;
+  --gradiente-ocasiao: linear-gradient(120deg, #0F766E 0%, #3D0FC2 60%, #6E9400 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-ocasiao="amizade"],
+  :root:not([data-theme="light"])[data-ocasiao="amizade"] {
+    --cor-fundo: #04110F;
+    --cor-primaria: #4FE3D6;       /* 12.17:1 sobre o fundo */
+    --cor-primaria-hover: #8BEFE6; /* texto sobre hover 14.00:1 */
+    --cor-primaria-suave: rgba(79,227,214,0.14);
+    --cor-sobre-primaria: #120B2E; /* 11.94:1 sobre a primária */
+    --cor-foco: #4FE3D6;
+    --cor-secundaria: #22D3C5;
+    --cor-acento: #C8FF2E;
+    --gradiente-ocasiao: linear-gradient(120deg, #0F766E 0%, #3D0FC2 60%, #6E9400 100%);
+  }
+}
+
+/* ---------- Formatura · Conquista ----------
+   Azul profundo e dourado: orgulho, mérito, novo começo. */
+[data-ocasiao="formatura"] {
+  --cor-fundo: #F7F8FD;
+  --cor-primaria: #1E3A8A;       /* 9.77:1 sobre o fundo */
+  --cor-primaria-hover: #152A66; /* texto sobre hover 13.51:1 */
+  --cor-primaria-suave: #E1E7FA;
+  --cor-sobre-primaria: #FFFFFF; /* 10.36:1 sobre a primária */
+  --cor-foco: #1E3A8A;
+  --cor-secundaria: #E3B341;
+  --cor-acento: #E3B341;
+  --gradiente-ocasiao: linear-gradient(130deg, #1E3A8A 0%, #5B21FF 60%, #E3B341 100%);
+}
+[data-theme="dark"][data-ocasiao="formatura"],
+[data-theme="dark"] [data-ocasiao="formatura"] {
+  --cor-fundo: #060A1C;
+  --cor-primaria: #8EA8FF;       /* 8.61:1 sobre o fundo */
+  --cor-primaria-hover: #B7C7FF; /* texto sobre hover 11.34:1 */
+  --cor-primaria-suave: rgba(142,168,255,0.14);
+  --cor-sobre-primaria: #120B2E; /* 8.26:1 sobre a primária */
+  --cor-foco: #8EA8FF;
+  --cor-secundaria: #F2C65A;
+  --cor-acento: #F2C65A;
+  --gradiente-ocasiao: linear-gradient(130deg, #1E3A8A 0%, #3D0FC2 60%, #9C7413 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-ocasiao="formatura"],
+  :root:not([data-theme="light"])[data-ocasiao="formatura"] {
+    --cor-fundo: #060A1C;
+    --cor-primaria: #8EA8FF;       /* 8.61:1 sobre o fundo */
+    --cor-primaria-hover: #B7C7FF; /* texto sobre hover 11.34:1 */
+    --cor-primaria-suave: rgba(142,168,255,0.14);
+    --cor-sobre-primaria: #120B2E; /* 8.26:1 sobre a primária */
+    --cor-foco: #8EA8FF;
+    --cor-secundaria: #F2C65A;
+    --cor-acento: #F2C65A;
+    --gradiente-ocasiao: linear-gradient(130deg, #1E3A8A 0%, #3D0FC2 60%, #9C7413 100%);
+  }
+}
+
+/* ---------- Memória · Saudade ----------
+   Lavanda acinzentada e tons de vela: sóbrio, sereno e respeitoso. Sem neon, sem confete, movimento mínimo. */
+[data-ocasiao="memoria"] {
+  --cor-fundo: #F8F7FA;
+  --cor-primaria: #4A4560;       /* 8.51:1 sobre o fundo */
+  --cor-primaria-hover: #35314A; /* texto sobre hover 12.43:1 */
+  --cor-primaria-suave: #ECEAF2;
+  --cor-sobre-primaria: #FFFFFF; /* 9.09:1 sobre a primária */
+  --cor-foco: #4A4560;
+  --cor-secundaria: #8C86AD;
+  --cor-acento: #C9B28A;
+  --gradiente-ocasiao: linear-gradient(180deg, #ECEAF2 0%, #DCD7E8 100%);
+}
+[data-theme="dark"][data-ocasiao="memoria"],
+[data-theme="dark"] [data-ocasiao="memoria"] {
+  --cor-fundo: #0E0D14;
+  --cor-primaria: #C9C3DE;       /* 11.36:1 sobre o fundo */
+  --cor-primaria-hover: #E2DEEE; /* texto sobre hover 14.30:1 */
+  --cor-primaria-suave: rgba(201,195,222,0.10);
+  --cor-sobre-primaria: #120B2E; /* 11.09:1 sobre a primária */
+  --cor-foco: #C9C3DE;
+  --cor-secundaria: #8C86AD;
+  --cor-acento: #C9B28A;
+  --gradiente-ocasiao: linear-gradient(180deg, #1A1824 0%, #0E0D14 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-ocasiao="memoria"],
+  :root:not([data-theme="light"])[data-ocasiao="memoria"] {
+    --cor-fundo: #0E0D14;
+    --cor-primaria: #C9C3DE;       /* 11.36:1 sobre o fundo */
+    --cor-primaria-hover: #E2DEEE; /* texto sobre hover 14.30:1 */
+    --cor-primaria-suave: rgba(201,195,222,0.10);
+    --cor-sobre-primaria: #120B2E; /* 11.09:1 sobre a primária */
+    --cor-foco: #C9C3DE;
+    --cor-secundaria: #8C86AD;
+    --cor-acento: #C9B28A;
+    --gradiente-ocasiao: linear-gradient(180deg, #1A1824 0%, #0E0D14 100%);
+  }
+}
+
+/* Memória: ritmo mais lento e sem efeitos de impulso */
+[data-ocasiao="memoria"] {
+  --curva-impulso: var(--curva-padrao);
+  --dur-revelacao: 1400ms;
+  --sombra-brilho: none;
+}
